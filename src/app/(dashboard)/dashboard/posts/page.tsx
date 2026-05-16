@@ -49,9 +49,9 @@ export default async function PostsPage() {
                         {post.publishedAt ? new Date(post.publishedAt).toLocaleDateString() : 'Draft'}
                       </p>
                     </div>
-                    <Button variant="outline" size="sm" asChild>
-                      <Link href={`/studio/desk/post;${post._id}`}>Edit</Link>
-                    </Button>
+                    <Link href={`/studio/desk/post;${post._id}`} className={buttonVariants({ variant: "outline", size: "sm" })}>
+                      Edit
+                    </Link>
                   </div>
                 ))}
               </div>
