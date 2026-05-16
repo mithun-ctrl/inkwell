@@ -1,3 +1,4 @@
+import { Metadata } from 'next'
 import { client } from '@/sanity/lib/client'
 import { postBySlugQuery } from '@/sanity/lib/queries'
 import { urlForImage } from '@/sanity/lib/image'
@@ -7,6 +8,37 @@ import Link from 'next/link'
 import { ArrowLeft } from 'lucide-react'
 import { buttonVariants } from '@/components/ui/button'
 import { ShareButtons } from '@/components/share-buttons'
+
+export async function generateMetadata(props: { params: Promise<{ slug: string }> }): Promise<Metadata> {
+  const params = await props.params;
+  const post = await client.fetch(postBySlugQuery, { slug: params.slug })
+
+  if (!post) return {}
+
+  const imageUrl = post.mainImage ? urlForImage(post.mainImage)?.url() : undefined
+
+  const title = post.seoTitle || post.title
+  const description = post.seoDescription || post.excerpt || `Read ${post.title} on Inkwell`
+
+  return {
+    title: title,
+    description: description,
+    openGraph: {
+      title: title,
+      description: description,
+      type: 'article',
+      publishedTime: post.publishedAt,
+      url: `/blog/${post.slug.current}`,
+      images: imageUrl ? [{ url: imageUrl }] : [],
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title: title,
+      description: description,
+      images: imageUrl ? [imageUrl] : [],
+    },
+  }
+}
 
 export default async function BlogPostPage(props: { params: Promise<{ slug: string }> }) {
   const params = await props.params;
