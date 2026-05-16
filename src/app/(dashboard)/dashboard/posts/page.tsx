@@ -1,5 +1,5 @@
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
-import { Button } from '@/components/ui/button'
+import { buttonVariants } from '@/components/ui/button'
 import { PlusCircle } from 'lucide-react'
 import Link from 'next/link'
 import { client } from '@/sanity/lib/client'
@@ -21,12 +21,10 @@ export default async function PostsPage() {
         <h1 className="text-lg font-semibold md:text-2xl">
           {session?.user?.role === 'admin' ? 'All Posts (Admin)' : 'My Posts'}
         </h1>
-        <Button asChild>
-          <Link href="/studio">
-            <PlusCircle className="mr-2 h-4 w-4" />
-            New Post
-          </Link>
-        </Button>
+        <Link href="/studio" className={buttonVariants({ variant: "default" })}>
+          <PlusCircle className="mr-2 h-4 w-4" />
+          New Post
+        </Link>
       </div>
       <div className="grid gap-4">
         <Card>

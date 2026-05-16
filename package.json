@@ -44,5 +44,10 @@
     "eslint-config-next": "16.2.6",
     "tailwindcss": "^4",
     "typescript": "^5"
+  },
+  "overrides": {
+    "uuid": "^11.1.1",
+    "whatwg-encoding": "npm:@exodus/bytes@latest",
+    "node-domexception": "npm:domexception@latest"
   }
 }
