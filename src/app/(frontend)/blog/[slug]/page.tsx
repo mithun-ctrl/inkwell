@@ -15,26 +15,33 @@ export async function generateMetadata(props: { params: Promise<{ slug: string }
 
   if (!post) return {}
 
-  const imageUrl = post.mainImage ? urlForImage(post.mainImage)?.url() : undefined
+  // Optimize social preview image to 1200x630
+  const imageUrl = post.mainImage 
+    ? urlForImage(post.mainImage)?.width(1200).height(630).url() 
+    : undefined
 
   const title = post.seoTitle || post.title
   const description = post.seoDescription || post.excerpt || `Read ${post.title} on Inkwell`
+  const authorName = post.author?.name || 'Anonymous'
 
   return {
     title: title,
     description: description,
+    authors: [{ name: authorName }],
     openGraph: {
       title: title,
       description: description,
       type: 'article',
       publishedTime: post.publishedAt,
       url: `/blog/${post.slug.current}`,
-      images: imageUrl ? [{ url: imageUrl }] : [],
+      authors: [authorName],
+      images: imageUrl ? [{ url: imageUrl, width: 1200, height: 630, alt: title }] : [],
     },
     twitter: {
       card: 'summary_large_image',
       title: title,
       description: description,
+      creator: authorName,
       images: imageUrl ? [imageUrl] : [],
     },
   }
@@ -48,8 +55,27 @@ export default async function BlogPostPage(props: { params: Promise<{ slug: stri
     return notFound()
   }
 
+  // JSON-LD Structured Data
+  const jsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'BlogPosting',
+    headline: post.seoTitle || post.title,
+    image: post.mainImage ? urlForImage(post.mainImage)?.url() : undefined,
+    datePublished: post.publishedAt,
+    author: {
+      '@type': 'Person',
+      name: post.author?.name || 'Anonymous',
+    },
+    description: post.seoDescription || post.excerpt,
+  }
+
   return (
-    <article className="container mx-auto px-4 py-16 max-w-4xl">
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
+      <article className="container mx-auto px-4 py-16 max-w-4xl">
       <div className="mb-8">
         <Link href="/blog" className={buttonVariants({ variant: "ghost", className: "-ml-4 mb-4" })}>
           <ArrowLeft className="mr-2 h-4 w-4" /> Back to Blog
@@ -101,5 +127,6 @@ export default async function BlogPostPage(props: { params: Promise<{ slug: stri
 
       <ShareButtons title={post.title} />
     </article>
+    </>
   )
 }

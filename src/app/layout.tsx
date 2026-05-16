@@ -6,8 +6,25 @@ import { ThemeProvider } from '@/components/theme-provider'
 const inter = Inter({ subsets: ['latin'] })
 
 export const metadata: Metadata = {
-  title: 'Inkwell Blog',
-  description: 'A premium publishing platform',
+  metadataBase: new URL(process.env.NEXT_PUBLIC_APP_URL || 'https://www.cinedairy.fun'),
+  title: {
+    default: 'Inkwell | Modern Publishing Platform',
+    template: '%s | Inkwell',
+  },
+  description: 'A premium publishing platform for modern creators.',
+  openGraph: {
+    title: 'Inkwell | Modern Publishing Platform',
+    description: 'A premium publishing platform for modern creators.',
+    url: '/',
+    siteName: 'Inkwell',
+    locale: 'en_US',
+    type: 'website',
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Inkwell | Modern Publishing Platform',
+    description: 'A premium publishing platform for modern creators.',
+  },
 }
 
 export default function RootLayout({
