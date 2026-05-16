@@ -2,7 +2,7 @@ import { Metadata } from 'next'
 import { client } from '@/sanity/lib/client'
 import { postBySlugQuery } from '@/sanity/lib/queries'
 import { urlForImage } from '@/sanity/lib/image'
-import { PortableText } from '@portabletext/react'
+import { PortableTextRenderer } from '@/components/portable-text-renderer'
 import { notFound } from 'next/navigation'
 import Link from 'next/link'
 import { ArrowLeft } from 'lucide-react'
@@ -121,9 +121,7 @@ export default async function BlogPostPage(props: { params: Promise<{ slug: stri
         </div>
       )}
 
-      <div className="prose prose-lg dark:prose-invert max-w-none prose-headings:font-bold prose-a:text-primary">
-        <PortableText value={post.body} />
-      </div>
+      <PortableTextRenderer content={post.body} />
 
       <ShareButtons title={post.title} />
     </article>
